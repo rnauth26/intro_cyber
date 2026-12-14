@@ -17,14 +17,19 @@ if [[ ! -f $FILE ]]; then
 fi
 
 
-# TODO: COMPUTE THE MD5SUM HASH OF $FILE and store the output in $HASH
+# Computes the MD5 hash
+md5sum "$FILE" > "$HASH"
+echo "Stored the output in $HASH"
 
-
+# Compresses $FILE using GZIP
 if [[ "$COMPRESSION" == GZIP ]]; then
-    # TODO: COMPRESS $FILE USING GZIP
-
+    gzip "$FILE"
+    echo "Compressed $FILE using GZIP"
+    
+# Compresses $FILE using xz
 elif [[ "$COMPRESSION" == XZ ]]; then
-    # TODO: COMPRESS $FILE USING XZ
+    xz "FILE"
+    echo "Compressed $FILE using xz"
 
 elif [[ "$COMPRESSION" == BZIP2 ]]; then
     # TODO: COMPRESS $FILE USING BZIP2
