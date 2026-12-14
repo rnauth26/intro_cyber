@@ -15,23 +15,28 @@ fi
 
 if [[ ! -f $HASH ]]; then
     echo "ERROR: hash does not exist: $HASH"
-    exit 1
+    
 fi
 
 if [[ "$ARCHIVE" == *.gz ]]; then
-    # TODO: DECOMPRESS $ARCHIVE USING GZIP
+    gunzip $ARCHIVE
+    echo "Decompressing with gzip"
 
 elif [[ "$ARCHIVE" == *.xz ]]; then
-    # TODO: DECOMPRESS $ARCHIVE USING XZ
+    xz -d $ARCHIVE
+    echo "Decompressing with xz"
 
 elif [[ "$ARCHIVE" == *.bz2 ]]; then
-    # TODO: DECOMPRESS $ARCHIVE USING BZIP2
+    bzip2 -d $ARCHIVE
+    echo "Decompressing with bzip2"
 
 elif [[ "$ARCHIVE" == *.zip ]]; then
-    # TODO: DECOMPRESS $ARCHIVE USING ZIP
+    unzip $ARCHIVE 
+    echo "Decompressing with zip"
 
 elif [[ "$ARCHIVE" == *.tar ]]; then
-    # TODO: EXTRACT $ARCHIVE USING TAR WITH DECOMPRESSION
+    tar -zxvf $ARCHIVE 
+    echo "Decompressing with zip"
 
 else
     echo "ERROR: invalid archive format: $ARCHIVE"

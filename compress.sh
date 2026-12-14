@@ -21,24 +21,31 @@ fi
 md5sum "$FILE" > "$HASH"
 echo "Stored the output in $HASH"
 
-# Compresses $FILE using GZIP
+# Compresses $FILE using gzip
 if [[ "$COMPRESSION" == GZIP ]]; then
-    gzip "$FILE"
-    echo "Compressed $FILE using GZIP"
+    gzip $FILE
+    echo "Compressing with gzip"
     
 # Compresses $FILE using xz
 elif [[ "$COMPRESSION" == XZ ]]; then
-    xz "FILE"
-    echo "Compressed $FILE using xz"
+    xz $FILE
+    echo "Compressing with xz"
 
+# Compresses $FILE using bzip2
 elif [[ "$COMPRESSION" == BZIP2 ]]; then
-    # TODO: COMPRESS $FILE USING BZIP2
+    bzip2 $FILE
+    echo "Compressing with bzip2"
 
+# Compresses $FILE with zip
 elif [[ "$COMPRESSION" == ZIP ]]; then
-    # TODO: COMPRESS $FILE to $ZIP USING ZIP
+    unzip $FILE
+    echo "Compressing with zip"
 
+# Compresses $FILE with tar
 elif [[ "$COMPRESSION" == TAR ]]; then
-    # TODO: COMPRESS $FILE to $ARCHIVE USING TAR
+    tar -czvf "$FILE"  
+    echo "Compressing with tar"
+
 
 else
     echo "ERROR: invalid compression format: $COMPRESSION"
