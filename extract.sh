@@ -47,4 +47,6 @@ else
     exit 1
 fi
 
-# TODO: COMPUTE THE MD5SUM HASH OF $FILE AND COMPARE IT TO HASH
+# Computes the MD5 hash
+md5sum "$FILE" > "$HASH"
+echo "Stored the output in $HASH"
