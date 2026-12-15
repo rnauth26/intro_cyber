@@ -38,12 +38,12 @@ elif [[ "$COMPRESSION" == BZIP2 ]]; then
 
 # Compresses $FILE with zip
 elif [[ "$COMPRESSION" == ZIP ]]; then
-    unzip $FILE
+    zip $FILE
     echo "Compressing with zip"
 
 # Compresses $FILE with tar
 elif [[ "$COMPRESSION" == TAR ]]; then
-    tar -czvf "$FILE"  
+    tar -czvf $FILE  
     echo "Compressing with tar"
 
 
